@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from uiprotect.exceptions import ClientError, NotAuthorized
 
 from .const import CONF_VERIFY_SSL, PLATFORMS
@@ -34,16 +34,21 @@ async def async_setup_entry(
     try:
         await hub.async_connect()
     except NotAuthorized as err:
-        raise ConfigEntryNotReady(
+        # Retrying cannot fix a rejected login; this starts the reauth flow.
+        raise ConfigEntryAuthFailed(
             f"Invalid credentials for Protect NVR: {err}"
         ) from err
     except ClientError as err:
         raise ConfigEntryNotReady(f"Could not reach Protect NVR: {err}") from err
 
     entry.runtime_data = hub
-    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
-
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except BaseException:
+        # A failed setup is never unloaded, so nothing else would close the
+        # websocket that `async_connect` just opened.
+        await hub.async_disconnect()
+        raise
     return True
 
 
@@ -54,10 +59,3 @@ async def async_unload_entry(
     if unload_ok:
         await entry.runtime_data.async_disconnect()
     return unload_ok
-
-
-async def _async_options_updated(
-    hass: HomeAssistant, entry: ProtectZonesConfigEntry
-) -> None:
-    """Reload so entities pick up a changed auto-off delay."""
-    await hass.config_entries.async_reload(entry.entry_id)

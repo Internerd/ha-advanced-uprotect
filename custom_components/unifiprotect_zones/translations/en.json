@@ -11,6 +11,28 @@
           "password": "Password",
           "verify_ssl": "Verify SSL certificate"
         }
+      },
+      "reconfigure": {
+        "title": "Change the Protect NVR connection",
+        "description": "Update the address or login of this NVR, for example after it got a new IP address. It must be the same NVR - to track a different one, add it as a new entry.",
+        "data": {
+          "host": "Host / IP address",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "password": "Leave empty to keep the stored password."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to the Protect NVR again",
+        "description": "The Protect NVR at {host} rejected the stored login.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -19,7 +41,10 @@
       "unknown": "Unexpected error."
     },
     "abort": {
-      "already_configured": "This Protect NVR is already configured."
+      "already_configured": "This Protect NVR is already configured.",
+      "reconfigure_successful": "The connection was updated.",
+      "reauth_successful": "Signed in again successfully.",
+      "wrong_nvr": "That address belongs to a different Protect NVR than the one this entry was set up for."
     }
   },
   "options": {

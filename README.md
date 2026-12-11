@@ -223,7 +223,7 @@ exposes that, `hub.py` is the only place that needs updating.
 
 ## Requirements
 
-- Home Assistant 2025.1.0 or newer
+- Home Assistant 2025.8.0 or newer
 - A UniFi Protect NVR reachable on the local network, with a local Protect
   user account
 - The `uiprotect` Python package, installed automatically from
@@ -273,6 +273,8 @@ HACS offers the published releases of this repository; see
    reports on zones that already exist there.
 5. Optionally open **Configure** on the integration to change how long the
    per-zone binary sensors stay on.
+6. If the NVR later gets a new IP address or login, open the entry's ⋮ menu
+   and pick **Reconfigure** - there is no need to remove and re-add it.
 
 The config flow, options and entity names are available in English and
 German (`custom_components/unifiprotect_zones/translations/`).

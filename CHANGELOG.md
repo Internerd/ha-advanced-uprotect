@@ -5,6 +5,28 @@ All notable changes to this project are documented here. This project uses
 `custom_components/unifiprotect_zones/manifest.json` is what HACS and Home
 Assistant read.
 
+## 0.5.0
+
+### Added
+
+- Reconfigure flow: the host, port, login and SSL setting of an existing entry
+  can be changed from its menu (*Reconfigure*), e.g. after the NVR got a new
+  IP address. The password field may be left empty to keep the stored one,
+  and the flow refuses an address that belongs to a different NVR.
+- Reauthentication: when the NVR rejects the stored login, Home Assistant now
+  asks for new credentials instead of retrying the old ones forever.
+
+### Changed
+
+- Requires Home Assistant 2025.8 or newer.
+
+### Fixed
+
+- A failed attempt in the setup form no longer clears everything typed in.
+- The websocket to the NVR was left open when setting up the entities failed.
+- A smart-detect track with an unexpected (non-text) license plate value no
+  longer aborts processing of that event.
+
 ## 0.4.5
 
 ### Fixed

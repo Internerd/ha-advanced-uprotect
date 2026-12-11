@@ -11,6 +11,28 @@
           "password": "Passwort",
           "verify_ssl": "SSL-Zertifikat prüfen"
         }
+      },
+      "reconfigure": {
+        "title": "Verbindung zum Protect-NVR ändern",
+        "description": "Adresse oder Zugangsdaten dieses NVR anpassen, z. B. nach einer neuen IP-Adresse. Es muss derselbe NVR sein - einen anderen NVR als neuen Eintrag hinzufügen.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "port": "Port",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "password": "Leer lassen, um das gespeicherte Passwort beizubehalten."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut am Protect-NVR anmelden",
+        "description": "Der Protect-NVR unter {host} hat die gespeicherten Zugangsdaten abgelehnt.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
       }
     },
     "error": {
@@ -19,7 +41,10 @@
       "unknown": "Unerwarteter Fehler."
     },
     "abort": {
-      "already_configured": "Dieser Protect-NVR ist bereits konfiguriert."
+      "already_configured": "Dieser Protect-NVR ist bereits konfiguriert.",
+      "reconfigure_successful": "Die Verbindung wurde aktualisiert.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich.",
+      "wrong_nvr": "Unter dieser Adresse läuft ein anderer Protect-NVR als der, für den dieser Eintrag eingerichtet wurde."
     }
   },
   "options": {

@@ -104,6 +104,7 @@ class TrackPoint:
 
     @classmethod
     def from_api(cls, data: dict[str, Any]) -> TrackPoint:
+        plate = data.get("licensePlate")
         return cls(
             timestamp=datetime.fromtimestamp(
                 int(data.get("timestamp") or 0) / 1000, tz=UTC
@@ -111,7 +112,7 @@ class TrackPoint:
             object_type=str(data.get("objectType") or ""),
             zone_ids=tuple(int(zone_id) for zone_id in data.get("zones") or []),
             lines=tuple(int(line_id) for line_id in data.get("lines") or []),
-            license_plate=data.get("licensePlate"),
+            license_plate=plate if isinstance(plate, str) else None,
         )
 
 
@@ -226,7 +227,7 @@ def build_zone_activity(
     zone_names = {zone.id: zone.name for zone in zones}
 
     zone_path: list[str] = []
-    zones: list[str] = []
+    zones_seen: list[str] = []
     lines_crossed: list[str] = []
     license_plates: list[str] = []
     object_types: list[str] = []
@@ -249,8 +250,8 @@ def build_zone_activity(
             if not zone_path or zone_path[-1] != joined:
                 zone_path.append(joined)
             for name in frame_zones:
-                if name not in zones:
-                    zones.append(name)
+                if name not in zones_seen:
+                    zones_seen.append(name)
 
         for zone_id in item.zone_ids:
             detection = detections.get(zone_id)
@@ -312,7 +313,7 @@ def build_zone_activity(
         object_types=object_types,
         score=event.score,
         zone_path=zone_path,
-        zones=zones,
+        zones=zones_seen,
         lines_crossed=lines_crossed,
         license_plates=license_plates,
         detections_by_zone=detections,
